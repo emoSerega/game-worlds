@@ -45,7 +45,16 @@ jobs:
           docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$image:$GITHUB_SHA" .
           docker run -d --name catalog -p 127.0.0.1:8000:8000 "$image:$GITHUB_SHA"
           trap 'docker logs catalog; docker rm -f catalog' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/health | grep -q '"ok"'
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 3 http://127.0.0.1:8000/health | grep -q '"ok"'; then
+              echo "API ready on attempt $attempt"
+              exit 0
+            fi
+            echo "Waiting for API ($attempt/30)"
+            sleep 2
+          done
+          echo "::error::API failed to respond after 30 attempts"
+          exit 1
       - name: Push to GHCR
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
