@@ -3,6 +3,7 @@ import sqlite3
 from contextlib import closing, asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -36,6 +37,20 @@ async def lifespan(app):
 
 app = FastAPI(title="Каталог игровых миров", version="1.0.0", lifespan=lifespan,
               description="Уникальные названия без учёта регистра. PUT заменяет всю карточку.")
+
+
+# Интерфейс из ЛР 7. Origin содержит только протокол, имя хоста и порт.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://emoserega.github.io",
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+    ],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Content-Type"],
+    allow_private_network=True,
+)
 
 
 @app.get("/health", summary="Проверить доступ к базе")
