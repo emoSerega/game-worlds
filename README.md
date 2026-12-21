@@ -251,17 +251,3 @@ git pull
 Для GitHub Pages я указал разрешения `pages: write` и `id-token: write`. Для отправки образа в GHCR я использовал разрешение `packages: write` и встроенный токен `GITHUB_TOKEN`.
 
 Для каждого образа я предусмотрел два тега. По тегу `latest` можно получить последнюю опубликованную сборку, а по SHA коммита — найти сборку, соответствующую конкретной версии кода. Запуск серверного приложения в облаке в этот сценарий не входит.
-
-## 7. Материалы для отчёта
-
-Для отчёта я подготовил ссылку на [репозиторий проекта](https://github.com/emoSerega/game-worlds) и скриншоты создания «Аркадии» с кодом `201`, получения списка трёх миров с кодом `200`, сборки образа и вывода `docker ps` с запущенным контейнером.
-
-После завершения проверки CI/CD я добавлю в отчёт ссылки на Pull Request, успешный запуск **Publish**, страницу документации и пакет GHCR. Также приложу скриншоты результатов тестов, ответа `/health`, вкладки **Checks**, заданий `docs` и `image`, а также скачивания образа без авторизации.
-
-При разработке кода, тестов, документации OpenAPI и HTML-шаблона Swagger UI я использовал ChatGPT. Для экспорта схемы из FastAPI я подготовил скрипт `export.py`.
-
-### Справочные материалы
-
-- [Публикация GitHub Pages с помощью GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
-- [Работа с GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
-- [Управление доступом и видимостью пакетов](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)
